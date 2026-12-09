@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#F7F3EC">
+<meta name="description" content="情绪盲盒：抽一张卡，拆开情绪，也拆开被看见的自己。面向大学生的情绪自助网页应用。">
+<title>情绪盲盒 · 拆开情绪，也拆开被看见的自己</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<div class="bg"><div class="grain"></div></div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🎁</span>
+      <span class="brand-text">
+        <strong>情绪盲盒</strong>
+        <small>EMOTION BLIND BOX</small>
+      </span>
+    </div>
+    <div class="topbar-right">
+      <span class="mode-pill" id="modePill"><i class="dot"></i>离线体验版</span>
+    </div>
+  </header>
+
+  <main id="main"></main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-tab="home"><span class="ti">🏠</span>拆盒</button>
+    <button class="tab" data-tab="archive"><span class="ti">🗂️</span>情绪档案</button>
+  </nav>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
