@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: emotion-blind-box
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python src/server.py"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: EBB_AI_MODEL
+        value: "deepseek-chat"

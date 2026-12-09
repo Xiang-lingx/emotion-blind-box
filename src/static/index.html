@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#F7F3EC">
+<meta name="description" content="情绪盲盒：抽一张卡，拆开情绪，也拆开被看见的自己。面向大学生的实体+数字情绪自助装置。">
+<title>情绪盲盒 · 拆开情绪，也拆开被看见的自己</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+<script>
+  // 截图/演示模式：?noanim=1 关闭入场动画，避免截图捕获到中间态
+  if (new URLSearchParams(location.search).get('noanim') === '1') {
+    document.write('<style id="noanim">*,*::before,*::after{animation:none!important;transition:none!important}#intro{display:none!important}#sheet{display:none!important}</style>');
+  }
+</script>
+</head>
+<body>
+<a class="skip-link" href="#app">跳到主要内容</a>
+
+<div class="bg-decor" aria-hidden="true">
+  <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+  <span class="grain"></span>
+</div>
+
+<div id="app" class="app">
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="情绪盲盒首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><rect x="3" y="9" width="26" height="20" rx="4" fill="#7C6CF0"/><path d="M3 13h26" stroke="#fff" stroke-width="2"/><path d="M16 13v16" stroke="#fff" stroke-width="2" opacity=".55"/><path d="M11 9l5-6 5 6" fill="#F2A9A0"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>情绪盲盒</strong>
+        <small>Emotion Blind Box</small>
+      </span>
+    </a>
+    <div class="topbar-right">
+      <span id="aiBadge" class="ai-badge" title="AI 通道状态">
+        <i class="dot"></i><span>连接中</span>
+      </span>
+      <button id="btnHelp" class="icon-btn" aria-label="需要帮助 / 心理援助资源" title="需要帮助">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21s-7.5-4.6-9.3-9.2C1.1 8.2 3 5 6.3 5c2 0 3.4 1.1 4.2 2.3l1.5 2.1 1.5-2.1C14.3 6.1 15.7 5 17.7 5c3.3 0 5.2 3.2 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="main" tabindex="-1"><!-- 视图由 app.js 渲染 --></main>
+  <div id="overlay" class="overlay"></div>
+
+  <nav class="tabbar" aria-label="主导航">
+    <a href="#/" data-tab="home" class="tab active">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>拆盒</span>
+    </a>
+    <a href="#/archive" data-tab="archive" class="tab">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8 14h3M8 17.5h6"/></svg>
+      <span>情绪档案</span>
+    </a>
+    <a href="#/mine" data-tab="mine" class="tab">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+</div>
+
+<!-- 全局提示 -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 底部弹层 -->
+<div id="sheet" class="sheet-wrap" hidden>
+  <div class="sheet-mask" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <h3 id="sheetTitle" class="sheet-title"></h3>
+    <div id="sheetBody" class="sheet-body"></div>
+  </div>
+</div>
+
+<!-- 首次提示 -->
+<div id="intro" class="intro" hidden>
+  <div class="intro-card">
+    <div class="intro-box" aria-hidden="true">
+      <svg viewBox="0 0 200 200" width="128" height="128">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9B8CFF"/><stop offset="1" stop-color="#6E5BE8"/></linearGradient></defs>
+        <rect x="30" y="62" width="140" height="104" rx="16" fill="url(#g1)"/>
+        <rect x="30" y="62" width="140" height="26" rx="13" fill="#ffffff" opacity=".22"/>
+        <path d="M100 62v104" stroke="#fff" stroke-width="3" opacity=".45"/>
+        <path d="M70 62 100 26l30 36" fill="#F6C1B8" stroke="#F6C1B8" stroke-width="8" stroke-linejoin="round"/>
+        <text x="100" y="132" font-size="46" text-anchor="middle" fill="#fff" font-family="sans-serif">?</text>
+      </svg>
+    </div>
+    <h2>欢迎来到情绪盲盒</h2>
+    <p>这里没有「正确答案」。<br>抽一张卡，说说此刻的感受，剩下的交给我。</p>
+    <ul class="intro-points">
+      <li><b>匿名</b> 不需要登录，不收集你的身份信息</li>
+      <li><b>可删</b> 记录只存在本机，随时可一键删除</li>
+      <li><b>有边界</b> 我是自助工具，不能替代专业帮助</li>
+    </ul>
+    <button id="btnIntroStart" class="btn btn-primary btn-block">开始拆盒</button>
+    <p class="intro-foot">如果你正处在危机中，请直接拨打 <a href="tel:12356">12356</a> 或 <a href="tel:110">110</a></p>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

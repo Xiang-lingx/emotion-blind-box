@@ -1,0 +1,7 @@
+# 情绪盲盒 · 零第三方依赖
+#
+# 本项目只用 Python 标准库（http.server / sqlite3 / urllib / json / re），
+# 不需要安装任何包。这个文件留空即可，云平台会执行 pip install 但不会装东西。
+#
+# 如果未来引入依赖，在这里逐行写，例如：
+# requests==2.32.0

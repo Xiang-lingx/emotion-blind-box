@@ -1,0 +1,14 @@
+{
+  "name": "情绪盲盒 · Emotion Blind Box",
+  "short_name": "情绪盲盒",
+  "description": "拆开情绪，也拆开被看见的自己。面向大学生的实体+数字情绪自助装置。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F3EC",
+  "theme_color": "#F7F3EC",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
