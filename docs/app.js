@@ -164,7 +164,7 @@
           <span class="ec-code">NO. ${esc(c.code)} / ${esc((c.label || '').toUpperCase())}</span>
           <div class="ec-illust-wrap">
             <img class="ec-illust" src="assets/emotion/${esc(c.code)}.png" alt="${esc(c.emotion)}"
-                 loading="lazy">
+                 width="116" height="116" onload="this.classList.add('loaded')">
             <div class="ec-emoji" style="display:none">${c.emoji}</div>
           </div>
           <h1 class="ec-emotion">${esc(c.emotion)}</h1>

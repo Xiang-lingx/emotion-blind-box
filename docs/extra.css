@@ -159,3 +159,8 @@
   .ec-emotion { font-size: 38px; }
   .ec-illust-wrap { width: 100px; height: 100px; }
 }
+
+/* 插画加载：先显示底色，加载完淡入，避免白块突兀 */
+.ec-illust-wrap { background: linear-gradient(135deg, #F3F0FA, #E9E3F6) !important; }
+.ec-illust { opacity: 0; transition: opacity .35s var(--ease, ease); }
+.ec-illust.loaded { opacity: 1; }
