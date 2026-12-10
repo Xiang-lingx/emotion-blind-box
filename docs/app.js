@@ -163,8 +163,8 @@
           <span class="st-card-band"></span>
           <span class="ec-code">NO. ${esc(c.code)} / ${esc((c.label || '').toUpperCase())}</span>
           <div class="ec-illust-wrap">
-            <img class="ec-illust" src="assets/emotion/${esc(c.code)}.webp" alt="${esc(c.emotion)}"
-                 onerror="this.onerror=null;this.src='assets/emotion/${esc(c.code)}.png'">
+            <img class="ec-illust" src="assets/emotion/${esc(c.code)}.png" alt="${esc(c.emotion)}"
+                 loading="lazy">
             <div class="ec-emoji" style="display:none">${c.emoji}</div>
           </div>
           <h1 class="ec-emotion">${esc(c.emotion)}</h1>
